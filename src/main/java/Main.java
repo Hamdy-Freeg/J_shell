@@ -12,6 +12,14 @@ public class Main {
             if(command.equals("exit")) {
                 break;
             }
+            if(command.startsWith("echo")) {
+                int idx_of_starting = command.indexOf("echo");
+                if (idx_of_starting != -1) {
+                    String echo_print = command.substring(idx_of_starting); 
+                    System.out.println(echo_print);
+                }
+                continue;
+            }
 
             System.out.println(command + ": command not found");
         }
