@@ -13,12 +13,8 @@ public class Main {
                 break;
             }
             if(command.startsWith("echo ")) {
-                int idx_of_starting = command.indexOf("echo");
-                if (idx_of_starting != -1) {
-                    String echo_print = command.substring(idx_of_starting); 
-                    System.out.println(echo_print.trim());
-                }
-                continue;
+                String echo_print = command.substring(5);
+                System.out.println(echo_print);
             }
 
             System.out.println(command + ": command not found");
