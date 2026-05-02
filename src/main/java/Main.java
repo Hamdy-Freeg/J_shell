@@ -4,11 +4,11 @@ public class Main {
     public static void main(String[] args) throws Exception {
         Scanner scanner = new Scanner(System.in);
         
-        while(true) {
+        while(!command.isEqual("exit")) {
             System.out.print("$ ");
-            String user_input = scanner.nextLine();
+            String command = scanner.nextLine();
 
-            System.out.println(user_input + ": command not found");
+            System.out.println(command + ": command not found");
         }
         
     }
