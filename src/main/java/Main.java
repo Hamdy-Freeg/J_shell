@@ -7,7 +7,7 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
 
-        String[] builtin_commands = {"echo", "exit", "type"};
+        String[] builtin_commands = {"echo", "exit", "type", "pwd"};
 
         String pathEnv = System.getenv("PATH");
 
@@ -46,6 +46,12 @@ public class Main {
                 } else {
                     System.out.println("");
                 }
+                continue;
+            }
+
+            if (command_name.equals("pwd")) {
+                String current_path = System.getProperty("user.dir");
+                System.out.println(current_path);
                 continue;
             }
 
