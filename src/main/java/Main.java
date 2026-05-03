@@ -28,8 +28,11 @@ public class Main {
             if(command.trim().isEmpty()) continue;;
             
             String[] command_parts = command.split(" ", 2);
+            String[] external_command = command.split(" ");
+
             String command_name = command_parts[0];
-            
+
+
             //exit command
             if(command.equals("exit") || command.equals("exit 0")) {
                 break;
@@ -82,12 +85,38 @@ public class Main {
                 
             }
 
+            boolean is_found = false;
 
-            System.out.println(command + ": command not found");
-            
+            for (String dirPath : directories) {
+                File file = new File(dirPath, command_name);
 
+                if (file.exists() && file.isFile() && file.canExecute() ) {
+                    is_found = true;
+
+                    external_command[0] = file.getAbsolutePath();
+                    
+                    try {
+                        ProcessBuilder program = new ProcessBuilder(external_command);
+
+                        program.inheritIO();
+
+                        Process process = program.start();
+
+                        process.waitFor();
+
+                    } catch (Exception e) {
+                        System.out.println("Error executing program: " + e.getMessage());
+                    }
+                    break;
+                }
+
+                
+            }
+            if (!is_found) {
+                System.out.println(command_name +": command not found");
+                break;
+            }
         }
         scanner.close();
-        
     }
 }
