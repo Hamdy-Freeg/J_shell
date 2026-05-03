@@ -92,10 +92,9 @@ public class Main {
 
                 if (file.exists() && file.isFile() && file.canExecute() ) {
                     is_found = true;
-
-                    external_command[0] = file.getAbsolutePath();
                     
                     try {
+                        
                         ProcessBuilder program = new ProcessBuilder(external_command);
 
                         program.inheritIO();
