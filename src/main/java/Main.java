@@ -113,7 +113,7 @@ public class Main {
             }
             if (!is_found) {
                 System.out.println(command_name +": command not found");
-                break;
+                continue;
             }
         }
         scanner.close();
